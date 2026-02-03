@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Special Valentine</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --pastel-pink: #f9e6e6;
+            --soft-beige: #f5f1e8;
+            --lavender: #e6e6f9;
+            --light-red: #ffb6b6;
+            --dark-pink: #d8a6a6;
+            --text-color: #5a4a4a;
+            --heading-color: #7a5a5a;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            color: var(--text-color);
+            background-color: var(--soft-beige);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Name Input Overlay */
+        .name-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(255, 255, 255, 0.95);
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.8s ease;
+        }
+
+        .name-overlay.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .name-input-container {
+            background: linear-gradient(135deg, var(--pastel-pink) 0%, var(--lavender) 100%);
+            padding: 50px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            max-width: 500px;
+            width: 90%;
+        }
+
+        .name-input-container h2 {
+            color: var(--heading-color);
+            margin-bottom: 20px;
+            font-size: 2.2rem;
+        }
+
+        .name-input-container p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: var(--text-color);
+        }
+
+        .name-input {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.2rem;
+            border: 2px solid var(--light-red);
+            border-radius: 8px;
+            margin-bottom: 25px;
+            font-family: 'Cormorant Garamond', serif;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .name-input:focus {
+            outline: none;
+            border-color: var(--dark-pink);
+            box-shadow: 0 0 0 3px rgba(255, 182, 182, 0.3);
+        }
+
+        .submit-name {
+            background-color: var(--light-red);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Playfair Display', serif;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .submit-name:hover {
+            background-color: var(--dark-pink);
+            transform: scale(1.05);
+        }
+
+        /* Yes/No Question Section */
+        .yesno-section {
+            background-color: var(--lavender);
+            text-align: center;
+            padding: 80px 0;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s, transform 0.8s;
+        }
+
+        .yesno-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .yesno-container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .yesno-question {
+            font-size: 2.2rem;
+            color: var(--heading-color);
+            margin-bottom: 40px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .yesno-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .yes-button, .no-button {
+            padding: 18px 50px;
+            font-size: 1.5rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Playfair Display', serif;
+            border: none;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .yes-button {
+            background-color: var(--light-red);
+            color: white;
+        }
+
+        .yes-button:hover {
+            background-color: var(--dark-pink);
+            transform: scale(1.1);
+        }
+
+        .no-button {
+            background-color: white;
+            color: var(--heading-color);
+            border: 2px solid var(--light-red);
+            position: relative;
+        }
+
+        /* Header & Hero Section */
+        header {
+            background: linear-gradient(135deg, var(--pastel-pink) 0%, var(--lavender) 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            padding: 40px 20px;
+            max-width: 800px;
+            z-index: 2;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            color: var(--heading-color);
+            margin-bottom: 20px;
+            font-weight: 500;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 1s forwards 0.3s;
+        }
+
+        .greeting {
+            font-size: 2rem;
+            color: var(--dark-pink);
+            margin-bottom: 20px;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 1s forwards 0.6s;
+        }
+
+        .tagline {
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            color: var(--dark-pink);
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 1s forwards 0.9s;
+        }
+
+        .heart-icon {
+            color: var(--light-red);
+            font-size: 2rem;
+            margin: 0 10px;
+            animation: heartbeat 1.5s infinite;
+            display: inline-block;
+        }
+
+        /* Main Content */
+        section {
+            padding: 80px 0;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s, transform 0.8s;
+        }
+
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--heading-color);
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        h2:after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 2px;
+            background-color: var(--light-red);
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .content-box {
+            background-color: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .content-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Interactive Section */
+        .interactive-section {
+            background-color: var(--pastel-pink);
+        }
+
+        .surprise-container {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .surprise-button {
+            background-color: var(--light-red);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.3rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .surprise-button:hover {
+            background-color: var(--dark-pink);
+            transform: scale(1.05);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .surprise-message {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-top: 30px;
+            font-size: 1.5rem;
+            color: var(--dark-pink);
+            font-style: italic;
+            display: none;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            animation: fadeIn 0.8s;
+        }
+
+        /* Reasons Section */
+        .reasons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .reason-card {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            transition: all 0.3s;
+            border-top: 5px solid var(--lavender);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .reason-card:hover {
+            border-top-color: var(--light-red);
+            transform: translateY(-10px);
+        }
+
+        .reason-icon {
+            font-size: 2.5rem;
+            color: var(--light-red);
+            margin-bottom: 20px;
+        }
+
+        .reason-card h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--heading-color);
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--lavender) 0%, var(--pastel-pink) 100%);
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        .closing-message {
+            font-size: 2rem;
+            color: var(--heading-color);
+            margin-bottom: 20px;
+        }
+
+        .signature {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--dark-pink);
+            margin-top: 30px;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            5% { transform: scale(1.2); }
+            10% { transform: scale(1.1); }
+            15% { transform: scale(1.3); }
+            50% { transform: scale(1); }
+            100% { transform: scale(1); }
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .greeting, .tagline {
+                font-size: 1.4rem;
+            }
+            
+            .yesno-question {
+                font-size: 1.8rem;
+            }
+            
+            .yes-button, .no-button {
+                padding: 15px 30px;
+                font-size: 1.2rem;
+            }
+            
+            h2 {
+                font-size: 2rem;
+            }
+            
+            .content-box {
+                padding: 25px;
+            }
+            
+            .closing-message {
+                font-size: 1.6rem;
+            }
+            
+            section {
+                padding: 60px 0;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .greeting, .tagline {
+                font-size: 1.2rem;
+            }
+            
+            .reasons-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .surprise-button {
+                padding: 12px 30px;
+                font-size: 1.1rem;
+            }
+            
+            .yesno-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .yes-button, .no-button {
+                width: 80%;
+            }
+            
+            .name-input-container {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Name Input Overlay -->
+    <div id="nameOverlay" class="name-overlay">
+        <div class="name-input-container">
+            <h2>Welcome to Your Valentine's Surprise</h2>
+            <p>Please enter your name to begin this special experience</p>
+            <input type="text" id="nameInput" class="name-input" placeholder="Enter your name here..." autocomplete="off">
+            <button id="submitName" class="submit-name">Begin the Journey</button>
+        </div>
+    </div>
+
+    <!-- Header / Hero Section -->
+    <header>
+        <div class="hero-content">
+            <h1 id="mainTitle">For My Dearest Valentine</h1>
+            <div id="personalGreeting" class="greeting"></div>
+            <p class="tagline">Every day with you is a beautiful chapter in our story</p>
+            <div class="heart-icon"><i class="fas fa-heart"></i></div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Yes/No Question Section -->
+        <section id="yesno" class="yesno-section">
+            <div class="yesno-container">
+                <h2>A Special Question</h2>
+                <div class="yesno-question" id="questionText"></div>
+                <div class="yesno-buttons">
+                    <button id="yesButton" class="yes-button">Yes, Absolutely!</button>
+                    <button id="noButton" class="no-button">No, Maybe Later</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why You're Special Section -->
+        <section id="special">
+            <h2>Why You're So Special</h2>
+            <div class="content-box">
+                <p>In a world full of ordinary people i think you are the one how always supports me and i always appreciate that thankuu for being with mee bae </p>
+                <p style="margin-top: 20px;"></p>
+                <p style="margin-top: 20px;">You see beauty in simple things and find joy in everyday moments, reminding me what truly matters. With you, I've discovered a love that feels like coming home—a safe harbor where I can be completely myself.</p>
+            </div>
+        </section>
+
+        <!-- Interactive Surprise Section -->
+        <section id="interactive" class="interactive-section">
+            <div class="surprise-container">
+                <h2>A Little Surprise</h2>
+                <button id="surprise-btn" class="surprise-button">
+                    <i class="fas fa-gift"></i> Click for a Special Message
+                </button>
+                <div id="surprise-message" class="surprise-message">
+                    <!-- Message will appear here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Reasons I'm Grateful Section -->
+        <section id="reasons">
+            <h2>Reasons I'm Grateful for You</h2>
+            <div class="reasons-grid">
+                <div class="reason-card">
+                    <div class="reason-icon">
+                        <i class="fas fa-hand-holding-heart"></i>
+                    </div>
+                    <h3>Your Unwavering Kindness</h3>
+                    <p>You have the most generous heart I've ever known, always putting others before yourself with grace and sincerity.</p>
+                </div>
+                <div class="reason-card">
+                    <div class="reason-icon">
+                        <i class="fas fa-laugh-beam"></i>
+                    </div>
+                    <h3>Your Infectious Joy</h3>
+                    <p>Your laughter can brighten even the darkest days, and your optimism is a constant source of inspiration.</p>
+                </div>
+                <div class="reason-card">
+                    <div class="reason-icon">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <h3>Your Supportive Spirit</h3>
+                    <p>You believe in me even when I doubt myself, encouraging me to reach for dreams I never thought possible.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer / Closing Message -->
+    <footer>
+        <div class="container">
+            <p class="closing-message">Wishing you the most beautiful Valentine's Day, today and always.</p>
+            <div class="heart-icon"><i class="fas fa-heart"></i></div>
+            <p class="signature">With all my love</p>
+        </div>
+    </footer>
+
+    <script>
+        // Name input functionality
+        const nameOverlay = document.getElementById('nameOverlay');
+        const nameInput = document.getElementById('nameInput');
+        const submitName = document.getElementById('submitName');
+        const mainTitle = document.getElementById('mainTitle');
+        const personalGreeting = document.getElementById('personalGreeting');
+        const questionText = document.getElementById('questionText');
+        const yesButton = document.getElementById('yesButton');
+        const noButton = document.getElementById('noButton');
+        const yesnoSection = document.getElementById('yesno');
+        
+        // Set focus on name input when page loads
+        window.addEventListener('load', () => {
+            nameInput.focus();
+        });
+        
+        // Submit name when Enter key is pressed
+        nameInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                submitName.click();
+            }
+        });
+        
+        // Submit name when button is clicked
+        submitName.addEventListener('click', () => {
+            const userName = nameInput.value.trim();
+            
+            if (userName === '') {
+                nameInput.style.borderColor = '#ff6b6b';
+                nameInput.placeholder = 'Please enter your name first...';
+                return;
+            }
+            
+            // Personalize the page
+            mainTitle.textContent = `For My Dearest ${userName}`;
+            personalGreeting.textContent = `My Sweet ${userName},`;
+            questionText.textContent = `Will you be my Valentine, ${userName}?`;
+            
+            // Hide the name overlay
+            nameOverlay.classList.add('hidden');
+            
+            // Show the yes/no section after a delay
+            setTimeout(() => {
+                yesnoSection.classList.add('visible');
+                
+                // Add floating hearts animation to header
+                const header = document.querySelector('header');
+                const heartIcon = document.querySelector('.heart-icon').cloneNode(true);
+                
+                // Create some floating hearts
+                for (let i = 0; i < 8; i++) {
+                    const floatingHeart = heartIcon.cloneNode(true);
+                    floatingHeart.style.position = 'absolute';
+                    floatingHeart.style.left = `${Math.random() * 100}%`;
+                    floatingHeart.style.top = `${Math.random() * 100}%`;
+                    floatingHeart.style.opacity = '0.3';
+                    floatingHeart.style.fontSize = `${Math.random() * 1.5 + 1}rem`;
+                    floatingHeart.style.animation = `heartbeat ${Math.random() * 2 + 2}s infinite`;
+                    
+                    // Add slight movement animation
+                    floatingHeart.style.animation += `, float ${Math.random() * 10 + 10}s linear infinite`;
+                    
+                    header.appendChild(floatingHeart);
+                }
+                
+                // Add floating animation CSS
+                const style = document.createElement('style');
+                style.textContent = `
+                    @keyframes float {
+                        0%, 100% { transform: translate(0, 0) rotate(0deg); }
+                        25% { transform: translate(${Math.random() * 20 - 10}px, ${Math.random() * 20 - 10}px) rotate(5deg); }
+                        50% { transform: translate(${Math.random() * 20 - 10}px, ${Math.random() * 20 - 10}px) rotate(0deg); }
+                        75% { transform: translate(${Math.random() * 20 - 10}px, ${Math.random() * 20 - 10}px) rotate(-5deg); }
+                    }
+                `;
+                document.head.appendChild(style);
+            }, 500);
+        });
+        
+        // Yes/No button functionality
+        let noButtonClickCount = 0;
+        const noButtonMessages = [
+            "Are you sure?",
+            "Think about it again!",
+            "Really sure?",
+            "Please reconsider!",
+            "Last chance to change your mind!",
+            "Okay, I'll ask again tomorrow!"
+        ];
+        
+        yesButton.addEventListener('click', () => {
+            questionText.innerHTML = `Yay! You made me the happiest person! <span class="heart-icon"><i class="fas fa-heart"></i></span>`;
+            yesButton.textContent = "I'm So Happy!";
+            noButton.style.display = 'none';
+            
+            // Add celebration effect
+            yesnoSection.style.backgroundColor = 'var(--pastel-pink)';
+            
+            // Show the rest of the page sections
+            setTimeout(() => {
+                document.getElementById('special').classList.add('visible');
+                document.getElementById('interactive').classList.add('visible');
+                document.getElementById('reasons').classList.add('visible');
+            }, 1000);
+        });
+        
+        noButton.addEventListener('click', () => {
+            noButtonClickCount++;
+            
+            // Move the no button randomly
+            const maxX = 200;
+            const maxY = 100;
+            const randomX = Math.floor(Math.random() * maxX * 2) - maxX;
+            const randomY = Math.floor(Math.random() * maxY * 2) - maxY;
+            
+            noButton.style.transform = `translate(${randomX}px, ${randomY}px)`;
+            
+            // Change the button text based on click count
+            if (noButtonClickCount <= noButtonMessages.length) {
+                noButton.textContent = noButtonMessages[noButtonClickCount - 1];
+            } else {
+                // After all messages, reset to first message
+                noButtonClickCount = 1;
+                noButton.textContent = noButtonMessages[0];
+            }
+            
+            // Make the yes button bigger to encourage clicking
+            yesButton.style.transform = `scale(${1 + (noButtonClickCount * 0.1)})`;
+            
+            // If clicked too many times, force yes
+            if (noButtonClickCount >= 5) {
+                setTimeout(() => {
+                    yesButton.click();
+                }, 500);
+            }
+        });
+        
+        // Surprise button functionality (from original code)
+        const surpriseBtn = document.getElementById('surprise-btn');
+        const surpriseMessage = document.getElementById('surprise-message');
+        
+        // Array of sweet messages to display
+        const messages = [
+            "No matter how many sunsets I watch, none compare to the light you bring to my life.",
+            "If I could give you one thing in life, I would give you the ability to see yourself through my eyes—only then would you realize how special you are.",
+            "Every love story is beautiful, but ours is my favorite. Thank you for being the best chapter in my life.",
+            "They say home is where the heart is. With you, I've found my home.",
+            "In your smile, I see something more beautiful than the stars. In your eyes, I find my favorite view.",
+            "My love for you is a journey that starts at forever and ends at never.",
+            "You are the reason I believe in soulmates. Thank you for being mine."
+        ];
+        
+        // Track which message was last shown
+        let lastMessageIndex = -1;
+        
+        surpriseBtn.addEventListener('click', function() {
+            // Pick a random message that's different from the last one
+            let randomIndex;
+            do {
+                randomIndex = Math.floor(Math.random() * messages.length);
+            } while (randomIndex === lastMessageIndex && messages.length > 1);
+            
+            lastMessageIndex = randomIndex;
+            
+            // Display the message with a fade-in effect
+            surpriseMessage.textContent = messages[randomIndex];
+            surpriseMessage.style.display = 'block';
+            
+            // Change button text after first click
+            if (surpriseBtn.innerHTML.includes('Click for a Special Message')) {
+                surpriseBtn.innerHTML = '<i class="fas fa-redo"></i> Click for Another Message';
+            }
+        });
+        
+        // Scroll animations for sections
+        const sections = document.querySelectorAll('section');
+        
+        const revealSection = () => {
+            const windowHeight = window.innerHeight;
+            const revealPoint = 150;
+            
+            sections.forEach(section => {
+                const sectionTop = section.getBoundingClientRect().top;
+                
+                if (sectionTop < windowHeight - revealPoint) {
+                    section.classList.add('visible');
+                }
+            });
+        };
+        
+        // Initial check and add scroll event listener
+        revealSection();
+        window.addEventListener('scroll', revealSection);
+    </script>
+</body>
+</html>
